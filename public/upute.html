@@ -1,0 +1,715 @@
+<!DOCTYPE html>
+<html lang="hr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Korisničke upute · ViO Sustav pijezometara</title>
+<link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root { --accent:#1f4fd8; --accent-soft:#e8eefc; --ink:#1b2230; --muted:#5f6b7a; --line:#e3e7ee; --bg:#fff; --bg-soft:#f5f7fa; }
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; scroll-padding-top: 76px; }
+body { margin: 0; font-family: Roboto, system-ui, sans-serif; color: var(--ink); background: var(--bg-soft); line-height: 1.6; font-size: 16px; }
+header.top { position: sticky; top: 0; z-index: 10; display: flex; align-items: center; gap: 12px; padding: 10px 20px; background: #fff; border-bottom: 1px solid var(--line); min-height: 60px; }
+header.top h1 { margin: 0; font-size: 17px; font-weight: 700; flex: 1; min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+header.top h1 small { display: block; font-size: 12px; font-weight: 400; color: var(--muted); }
+.btn { display: inline-flex; align-items: center; gap: 6px; min-height: 40px; padding: 0 14px; border-radius: 10px; border: 1px solid var(--line); background: #fff; color: var(--ink); font: inherit; font-size: 14px; font-weight: 500; text-decoration: none; cursor: pointer; white-space: nowrap; }
+.btn.primary { background: var(--accent); border-color: var(--accent); color: #fff; }
+.btn:hover { border-color: #c5cdda; } .btn.primary:hover { background: #1942b8; }
+.btn svg { width: 18px; height: 18px; }
+#tocBtn { display: none; }
+.show-sm { display: none; }
+.layout { display: grid; grid-template-columns: 280px minmax(0, 1fr); gap: 32px; max-width: 1240px; margin: 0 auto; padding: 24px 20px 80px; }
+nav.toc { position: sticky; top: 84px; align-self: start; max-height: calc(100vh - 100px); overflow: auto; font-size: 14px; padding-right: 6px; }
+nav.toc .search { width: 100%; min-height: 40px; padding: 8px 12px; border: 1px solid var(--line); border-radius: 10px; font: inherit; font-size: 14px; margin-bottom: 12px; background: #fff; }
+nav.toc ul { list-style: none; margin: 0; padding: 0; }
+nav.toc ul ul { padding-left: 14px; }
+nav.toc a { display: block; padding: 5px 10px; border-radius: 8px; color: var(--muted); text-decoration: none; line-height: 1.35; }
+nav.toc a:hover { background: #fff; color: var(--ink); }
+nav.toc a.on { background: var(--accent-soft); color: var(--accent); font-weight: 500; }
+main { background: #fff; border: 1px solid var(--line); border-radius: 16px; padding: 28px 40px 40px; min-width: 0; }
+main > p:first-child { font-size: 18px; color: #334155; }
+h2 { font-size: 24px; margin: 44px 0 12px; padding-top: 22px; border-top: 1px solid var(--line); line-height: 1.25; }
+main > h2:first-of-type { border-top: 0; padding-top: 0; margin-top: 28px; }
+h3 { font-size: 18px; margin: 28px 0 8px; }
+a { color: var(--accent); }
+code { font-family: ui-monospace, Consolas, monospace; font-size: .88em; background: var(--bg-soft); border: 1px solid var(--line); padding: 1px 5px; border-radius: 5px; }
+pre { background: var(--bg-soft); border: 1px solid var(--line); border-radius: 10px; padding: 12px 14px; overflow: auto; }
+pre code { border: 0; background: none; padding: 0; }
+.tbl { overflow-x: auto; margin: 14px 0; border: 1px solid var(--line); border-radius: 10px; }
+table { border-collapse: collapse; width: 100%; font-size: 14.5px; }
+th, td { text-align: left; vertical-align: top; padding: 8px 12px; border-bottom: 1px solid var(--line); }
+th { background: var(--bg-soft); font-weight: 500; }
+tr:last-child td { border-bottom: 0; }
+figure { margin: 20px 0; }
+figure img { display: block; max-width: 100%; height: auto; max-height: 640px; border: 1px solid var(--line); border-radius: 10px; box-shadow: 0 4px 16px rgba(16,24,40,.08); }
+figure.phone img { max-height: 560px; }
+figcaption { margin-top: 8px; font-size: 14px; color: var(--muted); }
+li { margin: 4px 0; }
+mark { background: #fff1b8; padding: 0 2px; }
+.empty { color: var(--muted); padding: 6px 10px; }
+.totop { position: fixed; right: 20px; bottom: 20px; width: 48px; height: 48px; border-radius: 50%; border: 0; background: var(--accent); color: #fff; box-shadow: 0 6px 18px rgba(31,79,216,.35); cursor: pointer; display: none; align-items: center; justify-content: center; }
+.totop.show { display: flex; }
+@media (max-width: 900px) {
+  .layout { grid-template-columns: 1fr; padding: 12px 0 72px; gap: 0; }
+  main { border-radius: 0; border-left: 0; border-right: 0; padding: 18px 16px 32px; }
+  h2 { font-size: 21px; }
+  #tocBtn { display: inline-flex; }
+  nav.toc { display: none; position: fixed; inset: 60px 0 0 0; top: 60px; max-height: none; z-index: 9; background: #fff; padding: 16px; }
+  nav.toc.open { display: block; }
+  header.top { padding: 8px 12px; }
+  .hide-sm { display: none; }
+  .show-sm { display: inline; }
+}
+@media print {
+  header.top, nav.toc, .totop { display: none !important; }
+  .layout { display: block; padding: 0; }
+  main { border: 0; padding: 0; }
+  body { background: #fff; font-size: 11pt; }
+  figure, tr { break-inside: avoid; } h2, h3 { break-after: avoid; }
+  figure img { max-height: 115mm; box-shadow: none; }
+  a { color: inherit; text-decoration: none; }
+}
+</style>
+</head>
+<body>
+<header class="top">
+  <button class="btn" id="tocBtn" aria-label="Sadržaj" aria-expanded="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h10"/></svg><span class="hide-sm">Sadržaj</span></button>
+  <h1><span class="hide-sm">Sustav pijezometara – korisničke upute</span><span class="show-sm">Korisničke upute</span><small>ViO Sustav pijezometara</small></h1>
+  <button class="btn hide-sm" onclick="window.print()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9V3h12v6"/><rect x="6" y="14" width="12" height="7"/><path d="M6 18H4a1 1 0 0 1-1-1v-6a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v6a1 1 0 0 1-1 1h-2"/></svg>Ispis / PDF</button>
+  <a class="btn primary" href="main.html" aria-label="Na kartu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg><span class="hide-sm">Na kartu</span></a>
+</header>
+<div class="layout">
+  <nav class="toc" id="toc" aria-label="Sadržaj">
+    <input class="search" id="q" type="search" placeholder="Traži u uputama…" aria-label="Traži u uputama">
+    <div id="tocList"><div class="toc">
+<ul>
+<li><a href="#prijava-i-odjava">Prijava i odjava</a></li>
+<li><a href="#karta-i-izbornik">Karta i izbornik</a></li>
+<li><a href="#popis-pijezometara">Popis pijezometara</a></li>
+<li><a href="#povijest-mjerenja">Povijest mjerenja</a></li>
+<li><a href="#novi-pijezometar">Novi pijezometar</a></li>
+<li><a href="#uređivanje-i-brisanje-pijezometra">Uređivanje i brisanje pijezometra</a></li>
+<li><a href="#pijezometri-bez-koordinata">Pijezometri bez koordinata</a></li>
+<li><a href="#brisanje-zapisa-mjerenja">Brisanje zapisa mjerenja</a></li>
+<li><a href="#ručni-unos-razine-vode">Ručni unos razine vode</a></li>
+<li><a href="#uvoz-mjerenja-iz-csv-a">Uvoz mjerenja iz CSV-a</a><ul>
+<li><a href="#pregled-prije-uvoza">Pregled prije uvoza</a></li>
+</ul>
+</li>
+<li><a href="#izvoz-mjerenja">Izvoz mjerenja</a></li>
+<li><a href="#izvoz-geometrije">Izvoz geometrije</a></li>
+<li><a href="#preglednik-usporedba-pijezometara">Preglednik (usporedba pijezometara)</a></li>
+<li><a href="#slojevi-na-karti-wms-kml-geojson">Slojevi na karti (WMS, KML, GeoJSON)</a><ul>
+<li><a href="#koordinatni-sustavi-što-treba-znati">Koordinatni sustavi: što treba znati</a></li>
+<li><a href="#dodavanje-wms-servisa">Dodavanje WMS servisa</a></li>
+<li><a href="#učitavanje-datoteke-kml-kmz-geojson">Učitavanje datoteke (KML, KMZ, GeoJSON)</a></li>
+<li><a href="#kad-nešto-ne-uspije">Kad nešto ne uspije</a></li>
+</ul>
+</li>
+<li><a href="#gflow-priprema-podataka-za-model-toka">GFlow: priprema podataka za model toka</a></li>
+<li><a href="#vodostaji-rijeke-save">Vodostaji rijeke Save</a><ul>
+<li><a href="#sava-na-grafu-pijezometra">Sava na grafu pijezometra</a></li>
+</ul>
+</li>
+<li><a href="#kemijska-analiza">Kemijska analiza</a></li>
+<li><a href="#napomene-o-podacima">Napomene o podacima</a></li>
+</ul>
+</div>
+</div>
+  </nav>
+  <main id="doc">
+<p>ViO Sustav pijezometara prikazuje pijezometre na 3D karti Zagreba, povijest razine podzemne vode i kemijske analize, omogućuje ručni unos mjerenja te izvoz mjerenja i lokacija za druge sustave. Radi na računalu i na mobitelu.</p>
+<h2 id="prijava-i-odjava">Prijava i odjava</h2>
+<p>Za rad je potreban korisnički račun; prijava vrijedi u tom pregledniku dok se ne odjavite.</p>
+<figure class="phone"><a href="upute/slika01.jpg" target="_blank"><img src="upute/slika01.jpg" alt="Ekran prijave" width="1200" height="750" loading="lazy"></a><figcaption>Slika 1. Ekran prijave: (1) korisničko ime, (2) lozinka, (3) gumb Prijavi se.</figcaption></figure>
+<ol>
+<li>Otvorite adresu aplikacije <code>https://imagis.io/vio</code>. Ako niste prijavljeni, prikazat će se ekran <strong>ViO Sustav pijezometara</strong>.</li>
+<li>Upišite <strong>Korisničko ime</strong> i <strong>Lozinku</strong>.</li>
+<li>Kliknite <strong>Prijavi se</strong> ili pritisnite Enter. Gumb na trenutak pokazuje "Provjera...".</li>
+<li>Nakon uspješne prijave otvara se karta.</li>
+</ol>
+<p>Ako podaci nisu ispravni, kartica se zatrese i prikaže se poruka (npr. "Neispravno korisničko ime ili lozinka."). Poruka "Greška u povezivanju sa serverom." znači da server ne radi ili nema veze.</p>
+<p><strong>Odjava:</strong> otvorite izbornik (plavi gumb dolje desno) i kliknite crveni gumb <strong>Odjava</strong>. Vratit ćete se na ekran prijave. Ako je sesija istekla, aplikacija vas pri sljedećem učitavanju stranice vrati na prijavu.</p>
+<h2 id="karta-i-izbornik">Karta i izbornik</h2>
+<p>Nakon prijave karta prikazuje sve pijezometre s koordinatama. Kad je karta udaljena, bliski pijezometri spajaju se u <strong>grupe</strong>: plavi krug s brojem pijezometara. Klik na grupu zumira na nju, a pri bližem pogledu grupe se raspadaju na pojedinačne markere.</p>
+<figure class=""><a href="upute/slika02.jpg" target="_blank"><img src="upute/slika02.jpg" alt="Karta pri otvaranju s grupama pijezometara" width="800" height="772" loading="lazy"></a><figcaption>Slika 2. Karta nakon prijave: bliski pijezometri spojeni su u grupe s brojem; pojedinačni markeri su izvan grupa.</figcaption></figure>
+<p>Svaki pijezometar je okrugli marker s bijelim rubom. Naziv se prikazuje na tamnoj pločici iznad markera kad je kamera dovoljno blizu (oko 4 km na računalu, 2,5 km na mobitelu). Na računalu prijelaz mišem preko markera istakne pijezometar i pokaže mu naziv i iz daljine. Karta je 3D satelitski prikaz s reljefom, odrezan na područje oko grada.</p>
+<figure class=""><a href="upute/slika03.jpg" target="_blank"><img src="upute/slika03.jpg" alt="Bliži pogled na karti s nazivima pijezometara" width="800" height="772" loading="lazy"></a><figcaption>Slika 3. Bliži pogled: markeri s nazivima na tamnim pločicama.</figcaption></figure>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>Radnja</th>
+<th>Miš</th>
+<th>Dodir</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Pomicanje karte</td>
+<td>Lijevi klik i povlačenje</td>
+<td>Povlačenje jednim prstom</td>
+</tr>
+<tr>
+<td>Zumiranje</td>
+<td>Kotačić</td>
+<td>Dva prsta (štipanje)</td>
+</tr>
+<tr>
+<td>Nagib i okretanje</td>
+<td>Srednji ili desni klik i povlačenje, ili Ctrl + lijevi klik</td>
+<td>Dva prsta gore–dolje ili okretanje</td>
+</tr>
+<tr>
+<td>Otvaranje mjerenja</td>
+<td>Klik na točku ili naziv</td>
+<td>Dodir točke (dovoljno je dodirnuti blizu nje)</td>
+</tr>
+</tbody>
+</table></div>
+<p>Pijezometar čiji je graf otvoren (i grupa u kojoj se nalazi) označen je <strong>crvenom</strong> točkom.</p>
+<p><strong>Izbornik</strong> je plavi gumb u donjem desnom kutu. Dodir ga otvara, a dodir bilo gdje izvan njega zatvara.</p>
+<figure class=""><a href="upute/slika04.jpg" target="_blank"><img src="upute/slika04.jpg" alt="Otvoren izbornik i gumb GFlow na karti" width="800" height="665" loading="lazy"></a><figcaption>Slika 4. Otvoren izbornik u donjem desnom kutu. Gore lijevo su gumbi GFlow · modeliranje toka i Sava · vodostaji te oznaka pijezometara bez koordinata.</figcaption></figure>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>Stavka</th>
+<th>Namjena</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Popis pijezometara</td>
+<td>Popis svih pijezometara s pretragom</td>
+</tr>
+<tr>
+<td>Izvoz mjerenja</td>
+<td>Preuzimanje mjerenja za više pijezometara i odabrano razdoblje; brojčana oznaka pokazuje koliko ih je odabrano</td>
+</tr>
+<tr>
+<td>Izvoz geometrije</td>
+<td>Preuzimanje lokacija pijezometara za GIS i druge sustave</td>
+</tr>
+<tr>
+<td>Novi pijezometar</td>
+<td>Dodavanje novog pijezometra u bazu</td>
+</tr>
+<tr>
+<td>Slojevi (WMS, KML, GeoJSON)</td>
+<td>Dodavanje vanjskih karata (WMS) i vlastitih datoteka na kartu</td>
+</tr>
+<tr>
+<td>Kemijska analiza</td>
+<td>Pregled i unos analiza po stanicama</td>
+</tr>
+<tr>
+<td>Korisničke upute</td>
+<td>Otvara ove upute u novoj kartici</td>
+</tr>
+<tr>
+<td>Osvježi</td>
+<td>Ponovno učitavanje pijezometara iz baze</td>
+</tr>
+<tr>
+<td>Odjava</td>
+<td>Odjava iz sustava</td>
+</tr>
+<tr>
+<td>Preglednik (usporedba)</td>
+<td>Otvara preglednik za usporedbu više pijezometara u novoj kartici; vidljivo samo na tabletu i računalu</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Paneli.</strong> Svaka stavka otvara panel. Na računalu se panel otvara s desne strane, a karta ostaje vidljiva i može se koristiti. Na mobitelu se panel otvara kao ploča odozdo:</p>
+<ul>
+<li>povucite ploču za ručicu gore za cijeli ekran ili dolje za pola ekrana;</li>
+<li>povucite je skroz dolje ili dodirnite × za zatvaranje;</li>
+<li>tipka <strong>Natrag</strong> na mobitelu (ili Esc na računalu) zatvara gornji prozor, a aplikacija ostaje otvorena.</li>
+</ul>
+<figure class="phone"><a href="upute/slika05.jpg" target="_blank"><img src="upute/slika05.jpg" alt="Panel na mobitelu kao ploča odozdo" width="375" height="812" loading="lazy"></a><figcaption>Slika 5. Na mobitelu se panel otvara kao ploča odozdo; povlačenjem ručice mijenja se visina.</figcaption></figure>
+<h2 id="popis-pijezometara">Popis pijezometara</h2>
+<p>Popis prikazuje sve pijezometre s nazivom, kodom, kotom poklopca i razdobljem rada.</p>
+<figure class=""><a href="upute/slika06.jpg" target="_blank"><img src="upute/slika06.jpg" alt="Popis pijezometara" width="800" height="772" loading="lazy"></a><figcaption>Slika 6. Popis pijezometara uz desni rub; karta ostaje vidljiva.</figcaption></figure>
+<ol>
+<li>Otvorite izbornik i odaberite <strong>Popis pijezometara</strong>.</li>
+<li>Upišite dio naziva ili koda u polje za pretragu; popis se filtrira dok pišete.</li>
+<li>Dodir na red otvara povijest mjerenja tog pijezometra.</li>
+</ol>
+<p>Gumbi desno u svakom redu (glavni):</p>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>Gumb</th>
+<th>Namjena</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Meta</td>
+<td>Prikazuje pijezometar na karti; na mobitelu se ploča spušta na pola ekrana da se karta vidi</td>
+</tr>
+<tr>
+<td>Graf s plusom</td>
+<td>Otvara formu za ručni unos mjerenja</td>
+</tr>
+<tr>
+<td>Datoteka sa strelicom</td>
+<td>Uvoz mjerenja iz CSV datoteke</td>
+</tr>
+</tbody>
+</table></div>
+<p>Oznaka ⚠ uz naziv znači da isti naziv ima još jedan pijezometar na drugoj lokaciji (vidi Napomene o podacima). Pijezometri bez upisanih koordinata označeni su s „bez koordinata” i nisu prikazani na karti.</p>
+<h2 id="povijest-mjerenja">Povijest mjerenja</h2>
+<p>Dodir na pijezometar (na karti ili u popisu) otvara graf razine vode kroz cijelo razdoblje mjerenja.</p>
+<figure class=""><a href="upute/slika07.jpg" target="_blank"><img src="upute/slika07.jpg" alt="Povijest mjerenja pijezometra" width="1200" height="900" loading="lazy"></a><figcaption>Slika 7. Povijest mjerenja: (1) gumbi dodaj mjerenje, uvoz iz CSV-a, uredi pijezometar, prikaži na karti, izvoz i zatvori; (2) zadnje mjerenje, minimum, maksimum i prosjek; (3) brzi odabir razdoblja; (4) klizač za odabir razdoblja; (5) podaci o pijezometru; (6) tablica zapisa za pregled i brisanje.</figcaption></figure>
+<ul>
+<li><strong>Zaglavlje</strong> pokazuje naziv, kod i kotu poklopca. Gumbi u zaglavlju: dodaj mjerenje, uvoz iz CSV-a, uredi pijezometar, prikaži na karti, izvoz i zatvori.</li>
+<li><strong>Kartice</strong> pokazuju zadnje mjerenje, minimum, maksimum i prosjek s datumima. Minimum, maksimum i prosjek računaju se za razdoblje koje je trenutno prikazano na grafu.</li>
+<li><strong>Graf:</strong> prijelazom miša ili dodirom vidi se datum, razina vode (m n.m.) i dubina do vode od poklopca.</li>
+<li><strong>Zumiranje:</strong> kotačić miša ili dva prsta na grafu; povlačenjem se pomiče razdoblje. Klizač ispod grafa pokazuje cijelo razdoblje i može se povlačiti za rubove.</li>
+<li><strong>Brzi odabir:</strong> 1 mj., 6 mj., 1 god., 3 god., 5 god. i Sve. Razdoblje se računa unatrag od <strong>zadnjeg mjerenja</strong>, ne od današnjeg datuma.</li>
+<li><strong>Izvoz</strong> (ikona preuzimanja): CSV ili JSON prikazanog razdoblja, ili „Napredni izvoz…” koji otvara izvoz mjerenja s ovim pijezometrom i razdobljem već odabranima.</li>
+<li>Ispod grafa su razdoblje rada, koordinate u HTRS96/TM i WGS84, napomena i <code>meter_id</code>.</li>
+</ul>
+<figure class=""><a href="upute/slika08.jpg" target="_blank"><img src="upute/slika08.jpg" alt="Graf za jednu godinu s oznakom vrijednosti" width="800" height="600" loading="lazy"></a><figcaption>Slika 8. Odabrano razdoblje „1 god.”; oznaka pokazuje razinu vode i dubinu do vode za odabrani dan.</figcaption></figure>
+<figure class="phone"><a href="upute/slika09.jpg" target="_blank"><img src="upute/slika09.jpg" alt="Graf na mobitelu" width="375" height="812" loading="lazy"></a><figcaption>Slika 9. Isti graf na mobitelu, preko cijelog ekrana.</figcaption></figure>
+<h2 id="novi-pijezometar">Novi pijezometar</h2>
+<ol>
+<li>Otvorite izbornik i odaberite <strong>Novi pijezometar</strong>.</li>
+<li>Upišite <strong>Naziv</strong> (npr. <code>pp-12</code>). Mjerenja se s pijezometrom povezuju po nazivu, pa ako naziv već postoji, obrazac upozorava da bi oba pijezometra dijelila ista mjerenja.</li>
+<li><strong>Kod</strong> je predložen (najveći postojeći + 1) i mora biti jedinstven.</li>
+<li>Upišite <strong>Kotu poklopca</strong> u m n.m.; od nje se kasnije oduzima izmjerena dubina do vode.</li>
+<li><strong>Položaj</strong> upišite u HTRS96/TM (E i N u metrima) ili u WGS84 (dužina i širina u stupnjevima, npr. s GPS-a ili Google karata), ili kliknite <strong>Odaberi na karti</strong> i kliknite na mjesto na karti. Prebacivanje između sustava preračunava upisane koordinate. Ispod polja vidi se položaj u drugom sustavu, a zelena oznaka pokazuje točku na karti. Obrazac upozorava ako su koordinate zamijenjene, izvan Hrvatske, ili ako je na manje od 25 m već neki pijezometar.</li>
+<li>Upišite godinu od koje pijezometar radi i, ako je već izvan rada, godinu do koje je radio. Po želji dodajte napomenu.</li>
+<li>Dodirnite <strong>Spremi</strong>. Pijezometar se pojavljuje na karti, karta se pomiče na njega i otvara se njegov graf (prazan dok se ne unesu mjerenja ručno ili iz CSV-a).</li>
+</ol>
+<p>U bazu se položaj uvijek sprema u HTRS96/TM (EPSG:3765).</p>
+<h2 id="uređivanje-i-brisanje-pijezometra">Uređivanje i brisanje pijezometra</h2>
+<p>U popisu pijezometara gumb s olovkom, ili u otvorenom grafu gumb <strong>Uredi pijezometar</strong>, otvara isti obrazac s upisanim podacima. Promijeniti se mogu svi podaci: naziv, kod, kota, položaj (upisom ili klikom na kartu), razdoblje rada i napomena. Sprema se samo ono što je promijenjeno.</p>
+<p><strong>Promjena naziva.</strong> Mjerenja su u bazi vezana uz naziv, pa obrazac nudi kvačicu <strong>Preimenuj i postojeća mjerenja</strong>. Bez nje pijezometar nakon preimenovanja više ne prikazuje svoja mjerenja. Ako isti naziv ima još jedan pijezometar, mjerenja ostaju pod starim nazivom, jer ih koriste oba.</p>
+<p><strong>Brisanje.</strong> U obrascu za uređivanje gumb <strong>Obriši</strong> (dolje lijevo) traži potvrdu i pokazuje koliko je mjerenja uz taj pijezometar. Kvačicom se mogu obrisati i ta mjerenja; bez nje ostaju u bazi. Brisanje je trajno.</p>
+<h2 id="pijezometri-bez-koordinata">Pijezometri bez koordinata</h2>
+<p>Pijezometri bez upisanog položaja ili s koordinatama 0, 0 ne mogu se prikazati na karti. Kad takvih ima, u gornjem lijevom kutu karte piše npr. <strong>2 pijezometra bez koordinata</strong>. Klik na tu oznaku otvara popis s filtrom <strong>Bez koordinata</strong>: svaki redak pokazuje uzrok (bez koordinata, koordinate 0, 0 ili izvan Hrvatske), a gumb <strong>Dodaj položaj</strong> otvara obrazac u kojem se položaj upiše ili odabere na karti. Nakon spremanja pijezometar se pojavljuje na karti.</p>
+<h2 id="brisanje-zapisa-mjerenja">Brisanje zapisa mjerenja</h2>
+<ol>
+<li>Otvorite graf pijezometra i ispod podataka o pijezometru kliknite <strong>Prikaži i briši zapise</strong>.</li>
+<li>Tablica prikazuje zapise iz baze, najnovije prve. Filtri: <strong>U prikazanom razdoblju</strong> (prati zumiranje grafa), <strong>Svi</strong>, <strong>Dvostruki</strong> (više zapisa za isto vrijeme; graf prikazuje noviji) i <strong>Nedostajuće vrijednosti</strong> (−8888, −9999, 0) i Ekstremne vrijednosti (vidi ispod). Uz svaki filtar piše broj zapisa.</li>
+<li>Kvačicom odaberite pojedine zapise. <strong>Odaberi sve</strong> odabire sve zapise trenutnog filtra, pa se za brisanje cijelog razdoblja graf zumira na to razdoblje i klikne Odaberi sve. Dok je tablica otvorena, klik na točku grafa odabire taj zapis.</li>
+<li><strong>Obriši odabrane</strong> traži potvrdu s brojem zapisa i razdobljem, a zatim trajno briše zapise i osvježava graf. Gumb CSV preuzima zapise trenutnog filtra (npr. samo ekstreme, prije brisanja) s napomenom za dvostruke, nedostajuće i ekstremne vrijednosti.</li>
+</ol>
+<figure class=""><a href="upute/slika10.jpg" target="_blank"><img src="upute/slika10.jpg" alt="Tablica zapisa s filtrom Dvostruki" width="800" height="665" loading="lazy"></a><figcaption>Slika 10. Tablica zapisa ispod grafa, filtar Dvostruki: za isto vrijeme postoje dva zapisa, a onaj koji graf skriva označen je „dvostruki, skriven u grafu”. Kvačicom se odabiru zapisi za brisanje.</figcaption></figure>
+<p><strong>Ekstremne vrijednosti</strong> su sigurne pogreške koje kvare izgled grafa. Mjerenje je ekstrem ako:</p>
+<ul>
+<li>naglo odskoči od susjednih: od medijana 15 mjerenja prije i 15 poslije razlikuje se više od 0,5 m i više od šest uobičajenih razlika među tim susjedima (zato se sezonski rast i pad razine ne označavaju), ili</li>
+<li>je fizički nemoguće: razina je više od 0,5 m iznad kote poklopca ili je dubina do vode veća od 150 m.</li>
+</ul>
+<p>Dok je uključen filtar Ekstremne vrijednosti, ti su zapisi na grafu crvene točke, a u tablici uz svaki piše razlog (npr. „−7,00 m od susjednih mjerenja”). Za brzo čišćenje: filtar <strong>Ekstremne vrijednosti</strong> → <strong>Odaberi sve</strong> → po potrebi maknite kvačicu sa stvarnih mjerenja → <strong>Obriši odabrane</strong>.</p>
+<figure class=""><a href="upute/slika11.jpg" target="_blank"><img src="upute/slika11.jpg" alt="Ekstremne vrijednosti odabrane za brisanje" width="800" height="665" loading="lazy"></a><figcaption>Slika 11. Filtar Ekstremne vrijednosti nakon Odaberi sve: ekstremi su crvene točke na grafu, u tablici uz svaki piše za koliko odskače od susjednih mjerenja, a gumb Obriši odabrane pokazuje broj odabranih zapisa.</figcaption></figure>
+<p>Ako isti naziv ima još jedan pijezometar, potvrda upozorava da obrisani zapisi nestaju i ondje.</p>
+<h2 id="ručni-unos-razine-vode">Ručni unos razine vode</h2>
+<p>Na terenu izmjerite dubinu od poklopca pijezometra do razine vode; aplikacija je sama oduzima od kote i sprema nadmorsku visinu vode.</p>
+<ol>
+<li>U popisu dodirnite gumb za unos u redu pijezometra, ili u otvorenom grafu gumb <strong>Dodaj mjerenje</strong>.</li>
+<li>Uređaj, kod i kota popunjeni su automatski.</li>
+<li>Upišite <strong>Izmjerenu dubinu do vode</strong>, npr. <code>2.45</code>. Ispod polja odmah se prikazuje razina koja će se spremiti.</li>
+<li><strong>Vrijeme mjerenja</strong> postavljeno je na trenutno; promijenite ga za starije mjerenje.</li>
+<li>Dodirnite <strong>Spremi</strong> ili pritisnite Enter. Ako je graf tog pijezometra otvoren, odmah se osvježava.</li>
+</ol>
+<figure class=""><a href="upute/slika12.jpg" target="_blank"><img src="upute/slika12.jpg" alt="Forma za ručni unos mjerenja" width="800" height="772" loading="lazy"></a><figcaption>Slika 12. Forma Novo mjerenje: ispod dubine prikazuje se razina koja će se spremiti.</figcaption></figure>
+<p>Primjer: za <code>pp-10</code> kota je 109,38 m. Dubina 2,45 m sprema se kao razina 106,93 m n.m.</p>
+<p>Dubina mora biti veća od 0 i manja od kote; inače forma javlja grešku i ne sprema.</p>
+<h2 id="uvoz-mjerenja-iz-csv-a">Uvoz mjerenja iz CSV-a</h2>
+<p>Više mjerenja jednog pijezometra (npr. s terena ili iz data loggera) može se uvesti iz CSV datoteke.</p>
+<ol>
+<li>U popisu pijezometara dodirnite gumb s datotekom i strelicom u redu pijezometra, ili u otvorenom grafu gumb <strong>Uvoz iz CSV-a</strong>.</li>
+<li>Odaberite datoteku. Aplikacija sama prepoznaje razdjelnik (zarez, točka-zarez, tabulator), zaglavlje i stupce s datumom i vrijednosti; po potrebi ih promijenite u izbornicima.</li>
+<li>Odaberite što je vrijednost u datoteci: <strong>Dubina do vode</strong> (m od kote poklopca, kao kod ručnog unosa) ili <strong>Razina vode</strong> (m n.m.).</li>
+<li>Pregledajte podatke prije uvoza (vidi ispod): sažetak, analizu, graf i tablicu svih redaka. Po potrebi ispravite vrijednosti ili isključite retke koje ne želite uvesti.</li>
+<li>Dodirnite <strong>Uvezi</strong> (na gumbu piše koliko će se mjerenja uvesti). Nakon uvoza otvara se graf s novim mjerenjima.</li>
+</ol>
+<figure class=""><a href="upute/slika13.jpg" target="_blank"><img src="upute/slika13.jpg" alt="Uvoz mjerenja iz CSV-a: datoteka i stupci" width="800" height="665" loading="lazy"></a><figcaption>Slika 13. Uvoz iz CSV-a: odabrana datoteka, vrsta vrijednosti (dubina ili razina), prepoznati stupci s datumom i vrijednošću te sažetak (29 od 30 redaka ide u uvoz, jedan neispravan, jedno odstupanje).</figcaption></figure>
+<h3 id="pregled-prije-uvoza">Pregled prije uvoza</h3>
+<ul>
+<li><strong>Sažetak</strong> kaže koliko redaka ide u uvoz, za koje razdoblje i zašto se neki ne uvoze (isključeni, neispravni, već u bazi, ponovljeno vrijeme). Ako neka mjerenja znatno odstupaju, to je posebno istaknuto.</li>
+<li><strong>Analiza</strong> pokazuje prosjek, minimum i maksimum razine (s datumom i dubinom do vode), raspon i broj mjerenja koja idu u uvoz. Ispod je usporedba s mjerenjima koja su već u bazi za isto razdoblje (prosjek, minimum, maksimum i razlika prosjeka); razlika veća od 0,5 m označena je crveno.</li>
+<li><strong>Graf ulaznih podataka</strong> prikazuje mjerenja iz datoteke (plavo) preko postojećih mjerenja iz baze (sivo), pa se odmah vidi uklapaju li se. Odstupanja su crvene točke, a isključeni retci sivi kružići. Klik na točku iz datoteke isključuje ili uključuje to mjerenje i pokazuje ga u tablici. Kod puno podataka graf se uvećava kotačićem ili klizačem ispod.</li>
+<li><strong>Tablica</strong> sadrži sve retke datoteke. Datum i vrijednost mogu se ispraviti izravno u ćeliji (Enter ili klik izvan polja potvrđuje), a kvačica određuje ulazi li redak u uvoz. Analiza, graf i sažetak odmah se osvježavaju. Filtri iznad tablice prikazuju samo <strong>Odstupanja</strong>, <strong>Neispravne</strong> retke ili retke koji se <strong>Ne uvoze</strong>; gumb <strong>Isključi odstupanja</strong> jednim klikom isključuje sva označena odstupanja, a <strong>Uključi sve</strong> vraća isključene.</li>
+</ul>
+<figure class=""><a href="upute/slika14.jpg" target="_blank"><img src="upute/slika14.jpg" alt="Uvoz mjerenja iz CSV-a: analiza, graf i tablica" width="800" height="665" loading="lazy"></a><figcaption>Slika 14. Pregled prije uvoza: analiza (prosjek, minimum, maksimum, raspon), graf ulaznih podataka s odstupanjem označenim crveno, filtri i tablica redaka s kvačicama. Gumb Uvezi pokazuje broj mjerenja za uvoz.</figcaption></figure>
+<p>Mjerenje je označeno kao odstupanje ako:</p>
+<ul>
+<li>je razina daleko od uobičajene vrijednosti u datoteci (više od 3,5 robusnih standardnih odstupanja od medijana i barem 0,3 m),</li>
+<li>naglo skoči gore ili dolje u odnosu na oba susjedna mjerenja (šiljak), ili</li>
+<li>je više od 0,5 m izvan raspona postojećih mjerenja tog pijezometra u bazi.</li>
+</ul>
+<p>Odstupanje je samo upozorenje: mjerenje ostaje uključeno dok ga ne isključite ili ispravite.</p>
+<p>Primjer datoteke:</p>
+<pre><code>Datum;Dubina (m)
+01.10.2024 08:00;3,10
+02.10.2024 08:00;3,12
+</code></pre>
+<p>Prihvaćeni datumi: <code>26.04.2026 08:00</code>, <code>26/04/2026</code>, <code>2026-04-26 08:00</code> i <code>2026-04-26T08:00:00Z</code>. Datum bez oznake zone tumači se kao lokalno vrijeme. Decimalni zarez i točka su oboje ispravni.</p>
+<p>Opcija <strong>Preskoči mjerenja koja u bazi već postoje za isto vrijeme</strong> (uključena) sprječava dvostruki unos kad se ista datoteka učita dvaput. Ako se isto vrijeme u datoteci ponavlja, uzima se zadnji redak.</p>
+<h2 id="izvoz-mjerenja">Izvoz mjerenja</h2>
+<p>Izvoz preuzima mjerenja za jedan ili više pijezometara u odabranom razdoblju.</p>
+<figure class=""><a href="upute/slika15.jpg" target="_blank"><img src="upute/slika15.jpg" alt="Odabir pijezometara za izvoz" width="800" height="772" loading="lazy"></a><figcaption>Slika 15. Odabrani pijezometri označeni su kvačicom u popisu i narančasto na karti.</figcaption></figure>
+<ol>
+<li>Otvorite izbornik i odaberite <strong>Izvoz mjerenja</strong>.</li>
+<li><strong>Pijezometri:</strong> označite ih u popisu (pretraga, „Odaberi prikazane”, „Poništi odabir”). Dok je panel otvoren, dodir na točku na karti dodaje ili uklanja pijezometar; odabrane točke su <strong>narančaste</strong>. Na mobitelu spustite ploču na pola ekrana da biste vidjeli kartu.</li>
+<li><strong>Razdoblje:</strong> brzi odabir (Sve, Prošla godina, Ova godina, Zadnjih 12 mj., Zadnjih 5 god.) ili datumi Od i Do. Prazno polje znači bez ograničenja, a datum Do je uključen.</li>
+<li><strong>Format</strong> i <strong>oblik tablice</strong> (vidi tablice ispod).</li>
+<li><strong>Čišćenje podataka:</strong> obje opcije su uključene po zadanom (vidi Napomene o podacima).</li>
+<li>Dodirnite <strong>Preuzmi</strong>. Traka napretka pokazuje koliko je mjerenja dohvaćeno. Nakon preuzimanja odabir pijezometara se poništava, pa je panel spreman za novi izvoz.</li>
+</ol>
+<figure class=""><a href="upute/slika16.jpg" target="_blank"><img src="upute/slika16.jpg" alt="Razdoblje, format i oblik izvoza" width="800" height="772" loading="lazy"></a><figcaption>Slika 16. Razdoblje, format, oblik tablice i čišćenje podataka; gumb Preuzmi je na dnu panela.</figcaption></figure>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>Format</th>
+<th>Za što</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Excel (.xlsx)</td>
+<td>Otvara se izravno u Excelu; listovi Mjerenja, Pijezometri (s koordinatama) i Opis</td>
+</tr>
+<tr>
+<td>CSV za Excel (HR)</td>
+<td>Hrvatski Excel: točka-zarez kao razdjelnik, decimalni zarez</td>
+</tr>
+<tr>
+<td>CSV standardni</td>
+<td>Zarez i decimalna točka; za QGIS, Python, baze</td>
+</tr>
+<tr>
+<td>JSON</td>
+<td>Za programe i API; uključuje popis pijezometara i opis jedinica</td>
+</tr>
+</tbody>
+</table></div>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>Oblik</th>
+<th>Izgled</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Dugi</td>
+<td>Jedan redak po mjerenju: meter_id, code, naziv, datum i vrijeme, razina, dubina</td>
+</tr>
+<tr>
+<td>Široki</td>
+<td>Jedan redak po vremenu, stupac po pijezometru; prikladno za usporedbu u Excelu</td>
+</tr>
+</tbody>
+</table></div>
+<p>Svaki redak mjerenja sadrži <code>meter_id</code>, isti kao u izvozu geometrije, pa se mjerenja i lokacije mogu spojiti u drugom sustavu.</p>
+<h2 id="izvoz-geometrije">Izvoz geometrije</h2>
+<p>Izvoz geometrije preuzima lokacije pijezometara s osnovnim podacima, za GIS (QGIS, ArcGIS), web karte ili Google Earth.</p>
+<figure class=""><a href="upute/slika17.jpg" target="_blank"><img src="upute/slika17.jpg" alt="Izvoz geometrije" width="800" height="600" loading="lazy"></a><figcaption>Slika 17. Izvoz geometrije: opseg, šest formata (GeoJSON, CSV, KML i Shapefile u HTRS96/TM ili WGS84) i objašnjenje ključa povezivanja.</figcaption></figure>
+<ol>
+<li>Otvorite izbornik i odaberite <strong>Izvoz geometrije</strong>.</li>
+<li><strong>Opseg:</strong> svi pijezometri ili samo oni odabrani u Izvozu mjerenja.</li>
+<li><strong>Format:</strong></li>
+<li><strong>GeoJSON · WGS84</strong> (EPSG:4326): web karte i većina alata;</li>
+<li><strong>GeoJSON · HTRS96/TM</strong> (EPSG:3765): službeni hrvatski koordinatni sustav;</li>
+<li><strong>CSV s koordinatama</strong>: oba sustava i WKT stupac za uvoz u bazu;</li>
+<li><strong>KML</strong>: Google Earth.</li>
+<li><strong>Shapefile · HTRS96/TM</strong> ili <strong>Shapefile · WGS84</strong>: ZIP s datotekama .shp, .shx, .dbf, .prj i .cpg (za ArcGIS, QGIS, AutoCAD Map). Učitava se raspakiran ili izravno iz ZIP-a. Nazivi stupaca skraćeni su na 10 znakova (npr. <code>naziv</code>, <code>isti_naziv</code>), a pijezometri bez koordinata zapisani su bez geometrije.</li>
+<li>Dodirnite <strong>Preuzmi</strong>. Nakon preuzimanja odabir pijezometara se poništava, a opseg se vraća na „Svi pijezometri”.</li>
+</ol>
+<p>Svaka točka nosi <code>meter_id</code>, <code>code</code>, naziv, <code>sensor_id</code>, kotu, razdoblje rada, napomenu i koordinate. <strong>Ključ za povezivanje s mjerenjima je <code>meter_id</code>.</strong> Pijezometri bez koordinata ostaju u GeoJSON-u i CSV-u s praznom geometrijom, a u KML se ne zapisuju.</p>
+<h2 id="preglednik-usporedba-pijezometara">Preglednik (usporedba pijezometara)</h2>
+<p>Preglednik je zasebna stranica za usporedbu do 10 pijezometara na jednom ili više grafova. Dostupan je na tabletu i računalu (širina ekrana od 768 px); na mobitelu javlja da nije dostupan.</p>
+<p><strong>Otvaranje.</strong> U izborniku karte odaberite <strong>Preglednik (usporedba)</strong>; otvara se u novoj kartici na adresi <code>https://imagis.io/vio/preglednik.html</code>. Ako su u Izvozu mjerenja odabrani pijezometri, preglednik se otvara s njima; ako je otvoren graf jednog pijezometra, otvara se s tim pijezometrom. Stranica se može otvoriti i izravno.</p>
+<figure class=""><a href="upute/slika18.jpg" target="_blank"><img src="upute/slika18.jpg" alt="Preglednik u načinu Usporedba" width="1200" height="1158" loading="lazy"></a><figcaption>Slika 18. Preglednik, način Usporedba: (1) popis pijezometara; (2) razdoblje; (3) način prikaza; (4) veličina; (5) preuzimanje CSV-a; (6) legenda (klik skriva krivulju); (7) klizač razdoblja; (8) tablica za prikazano razdoblje.</figcaption></figure>
+<ol>
+<li><strong>Odabir:</strong> u popisu lijevo označite pijezometre (pretraga po nazivu ili kodu). Svaki odabrani dobiva svoju boju, a prikazuje se i kao oznaka iznad popisa (× ga uklanja; „Poništi” uklanja sve).</li>
+<li><strong>Način prikaza</strong> (gore):</li>
+<li><strong>Usporedba</strong> – svi odabrani na jednom grafu, s legendom (klik na naziv u legendi skriva ili prikazuje krivulju). Prijelaz mišem pokazuje vrijednosti svih pijezometara u tom trenutku.</li>
+<li><strong>Pojedinačno</strong> – zaseban graf za svaki pijezometar; zumiranje na jednom zumira sve.</li>
+<li><strong>Veličina:</strong></li>
+<li><strong>Razina</strong> – razina vode u m n.m.</li>
+<li><strong>Dubina</strong> – dubina do vode od kote poklopca; os je okrenuta, pa je dublje niže.</li>
+<li><strong>Odstupanje</strong> – razlika od prosjeka svakog pijezometra; najbolje za usporedbu oblika krivulja kad pijezometri imaju različite kote.</li>
+<li><strong>Razdoblje:</strong> 1 mj., 6 mj., 1 god., 3 god., 5 god. ili Sve, računato od zadnjeg mjerenja među odabranima. Zumiranje kotačićem, povlačenjem ili klizačem ispod grafa.</li>
+<li><strong>Tablica</strong> ispod grafa usporedbe pokazuje za svaki pijezometar zadnju vrijednost, minimum, maksimum, prosjek, raspon i broj mjerenja u prikazanom razdoblju.</li>
+<li><strong>CSV</strong> preuzima prikazano razdoblje za sve odabrane pijezometre: redak po vremenu, stupac po pijezometru, za hrvatski Excel.</li>
+</ol>
+<figure class=""><a href="upute/slika19.jpg" target="_blank"><img src="upute/slika19.jpg" alt="Preglednik u načinu Pojedinačno" width="800" height="772" loading="lazy"></a><figcaption>Slika 19. Način Pojedinačno s veličinom Dubina: graf za svaki pijezometar, sa zajedničkim zumiranjem.</figcaption></figure>
+<p>Odabir, način prikaza, veličina i razdoblje pamte se u pregledniku i u adresi stranice, pa se pogled može spremiti kao oznaka ili poslati kolegi (npr. <code>https://imagis.io/vio/preglednik.html?p=96,97&amp;m=dev</code>).</p>
+<h2 id="slojevi-na-karti-wms-kml-geojson">Slojevi na karti (WMS, KML, GeoJSON)</h2>
+<p>Na kartu se mogu dodati vanjske karte s WMS servisa (npr. ortofoto, katastar, planovi) i vlastite datoteke s točkama, linijama i poligonima. Otvorite izbornik i odaberite <strong>Slojevi (WMS, KML, GeoJSON)</strong>.</p>
+<h3 id="koordinatni-sustavi-što-treba-znati">Koordinatni sustavi: što treba znati</h3>
+<p>3D karta radi u sustavu <strong>WGS84</strong> (geografske koordinate u stupnjevima, kao GPS). Sve što se dodaje mora se moći prikazati u njemu.</p>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>Sustav</th>
+<th>WMS servis</th>
+<th>GeoJSON datoteka</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>WGS84 (EPSG:4326)</td>
+<td>može</td>
+<td>može, preporučeno</td>
+</tr>
+<tr>
+<td>Web Mercator (EPSG:3857)</td>
+<td>može, preporučeno</td>
+<td>može, preračunava se</td>
+</tr>
+<tr>
+<td>HTRS96/TM (EPSG:3765), službeni hrvatski</td>
+<td>ne može</td>
+<td>može, preračunava se</td>
+</tr>
+<tr>
+<td>Stari HDKS, Gauss-Krüger zona 5 ili 6 (EPSG:31275, 31276)</td>
+<td>ne može</td>
+<td>može, preračunava se</td>
+</tr>
+<tr>
+<td>Ostali (npr. UTM)</td>
+<td>ne može</td>
+<td>ne može; izvesti u WGS84</td>
+</tr>
+</tbody>
+</table></div>
+<p>KML i KMZ su uvijek u WGS84, pa za njih ne treba ništa podešavati.</p>
+<p>Zašto WMS u HTRS96/TM ne može: servis šalje gotove slike nacrtane u ravnini HTRS96/TM, a te se slike ne mogu ispravno položiti na zakrivljeni globus. Gotovo svi javni servisi (Državna geodetska uprava, gradovi) uz HTRS96/TM nude i EPSG:3857 ili EPSG:4326, a aplikacija sama bira jedan od njih.</p>
+<h3 id="dodavanje-wms-servisa">Dodavanje WMS servisa</h3>
+<ol>
+<li>U polje <strong>Adresa servisa</strong> zalijepite adresu WMS servisa (na geoportalima obično piše „WMS” ili „GetCapabilities”). Može se zalijepiti i cijela adresa s <code>?service=WMS&amp;request=GetCapabilities</code>. Gumb <strong>DGU · DOF 2024</strong> upisuje ortofoto Državne geodetske uprave.</li>
+<li>Dodirnite <strong>Dohvati slojeve</strong> i odaberite sloj s popisa. Aplikacija upisuje naziv sloja i sama odabire projekciju (Web Mercator ili WGS84) koju servis podržava.</li>
+<li>Po želji promijenite <strong>Naziv za prikaz</strong> i dodirnite <strong>Dodaj WMS</strong>. Prije dodavanja aplikacija provjeri vraća li servis sliku za Zagreb.</li>
+<li>U popisu <strong>Na karti</strong> kvačicom se sloj uključuje i isključuje, klizačem <strong>Vidljivost</strong> mijenja se prozirnost, a gumbima desno sloj se prikazuje na karti ili uklanja.</li>
+</ol>
+<h3 id="učitavanje-datoteke-kml-kmz-geojson">Učitavanje datoteke (KML, KMZ, GeoJSON)</h3>
+<ol>
+<li>Dodirnite <strong>Odaberi KML, KMZ ili GeoJSON</strong> i odaberite jednu ili više datoteka. Na računalu datoteku možete i povući mišem na kartu.</li>
+<li>GeoJSON u HTRS96/TM, HDKS-u ili Web Mercatoru aplikacija prepoznaje (po oznaci <code>crs</code> u datoteci ili po veličini koordinata) i preračunava u WGS84; poruka kaže iz kojeg sustava je preračunato.</li>
+<li>Karta se pomakne na učitane objekte. Klik na objekt otvara njegove podatke (atribute).</li>
+</ol>
+<p>Dodani slojevi pamte se u tom pregledniku i ponovno se pojavljuju kad otvorite aplikaciju. Na drugom računalu ili pregledniku treba ih dodati ponovno.</p>
+<p>Pomoć je i u samom panelu: <strong>Koordinatni sustavi i česte greške</strong>.</p>
+<h3 id="kad-nešto-ne-uspije">Kad nešto ne uspije</h3>
+<p>U panelu se svaka greška prikazuje s naslovom, odlomkom <strong>Što je pogrešno</strong> i odlomkom <strong>Kako popraviti</strong>. Najčešće poruke:</p>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>Poruka</th>
+<th>Uzrok</th>
+<th>Rješenje</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Adresa nije ispravan URL</td>
+<td>U adresi je razmak, nedostaje <code>https://</code> ili je kopiran samo dio</td>
+<td>Kopirajte adresu ponovno, cijelu</td>
+</tr>
+<tr>
+<td>Servis koristi nezaštićenu adresu (http)</td>
+<td>Preglednik ne dopušta slike s <code>http://</code> u aplikaciji na <code>https://</code></td>
+<td>Pokušajte istu adresu s <code>https://</code></td>
+</tr>
+<tr>
+<td>Servis je dostupan … preko posrednika</td>
+<td>Nije greška: servis (npr. DGU) ne dopušta izravan pristup iz preglednika (CORS), pa ga aplikacija učitava preko svog servera</td>
+<td>Ništa; sloj radi normalno</td>
+</tr>
+<tr>
+<td>Servis nije na popisu dopuštenih</td>
+<td>Servis nema CORS dozvolu, a server aplikacije smije posredovati samo prema odobrenim servisima</td>
+<td>Administrator dodaje host servisa u WMS_PROXY_HOSTS u datoteci .env i ponovno pokreće server</td>
+</tr>
+<tr>
+<td>Posrednik za WMS nije pokrenut</td>
+<td>Server aplikacije još radi sa starom verzijom</td>
+<td>Ponovno pokrenite server aplikacije</td>
+</tr>
+<tr>
+<td>To nije WMS servis</td>
+<td>Adresa je WFS ili WMTS servis</td>
+<td>Za WFS preuzmite podatke kao GeoJSON i učitajte datoteku</td>
+</tr>
+<tr>
+<td>Sloj „…” ne postoji na servisu</td>
+<td>Naziv sloja je pogrešno upisan (to je tehnička oznaka, razlikuje velika i mala slova)</td>
+<td>Dohvatite slojeve i odaberite ga s popisa</td>
+</tr>
+<tr>
+<td>Sloj nije u projekciji koju 3D karta može prikazati</td>
+<td>Servis za taj sloj nudi samo HTRS96/TM ili drugi lokalni sustav</td>
+<td>Potražite isti sloj na servisu s EPSG:3857 ili EPSG:4326</td>
+</tr>
+<tr>
+<td>Servis ne podržava odabranu projekciju</td>
+<td>Odabrana projekcija nije među ponuđenima</td>
+<td>Odaberite drugu (Web Mercator ili WGS84)</td>
+</tr>
+<tr>
+<td>Sloj nema podataka na području karte</td>
+<td>Servis pokriva drugo područje</td>
+<td>Sloj se može dodati, ali neće biti vidljiv</td>
+</tr>
+<tr>
+<td>Koordinatni sustav nije prepoznat</td>
+<td>GeoJSON nema oznaku <code>crs</code>, a koordinate nisu ni u jednom podržanom sustavu</td>
+<td>U QGIS-u izvezite sloj kao GeoJSON u EPSG:4326 (vidi ispod)</td>
+</tr>
+<tr>
+<td>Koordinatni sustav EPSG:… nije podržan</td>
+<td>Datoteka je npr. u UTM-u</td>
+<td>U QGIS-u izvezite kao GeoJSON u EPSG:4326</td>
+</tr>
+<tr>
+<td>Učitan, ali je izvan područja karte</td>
+<td>Datoteka ima pogrešno zapisan koordinatni sustav, pa su objekti na krivom mjestu</td>
+<td>U QGIS-u provjerite položaj sloja i ispravite mu CRS, zatim izvezite u EPSG:4326</td>
+</tr>
+<tr>
+<td>Koordinate su bile zapisane obrnutim redom</td>
+<td>U datoteci su širina i dužina zamijenjene</td>
+<td>Aplikacija ih je sama ispravila; izvornu datoteku vrijedi ispraviti</td>
+</tr>
+<tr>
+<td>Nije ispravan JSON / KML se ne može pročitati</td>
+<td>Datoteka je oštećena ili nepotpuno preuzeta</td>
+<td>Izvezite je ponovno</td>
+</tr>
+<tr>
+<td>Shapefile, GeoPackage, DXF nije podržan</td>
+<td>Aplikacija čita KML, KMZ i GeoJSON</td>
+<td>Pretvorite datoteku u QGIS-u (vidi ispod)</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Pretvorba u QGIS-u u GeoJSON (WGS84):</strong> učitajte sloj, provjerite je li na pravom mjestu (ako nije, desni klik → <em>Layer CRS</em> → <em>Set Layer CRS</em> i odaberite stvarni sustav, npr. EPSG:3765), zatim desni klik na sloj → <em>Export</em> → <em>Save Features As…</em>, format <strong>GeoJSON</strong>, CRS <strong>EPSG:4326 – WGS 84</strong>. Dobivenu <code>.geojson</code> datoteku učitajte u aplikaciju.</p>
+<h2 id="gflow-priprema-podataka-za-model-toka">GFlow: priprema podataka za model toka</h2>
+<p>Plavi gumb <strong>GFlow · modeliranje toka</strong> u gornjem lijevom kutu karte (uvijek vidljiv, izvan izbornika) otvara pripremu izmjerenih razina pijezometara za program GFlow, u kojem se modelira podzemni tok (karta potencijala, kalibracija, zone zaštite izvorišta, razmjena s rijekom, scenariji). Ponovni klik zatvara panel.</p>
+<ol>
+<li>Odaberite <strong>cilj analize</strong>; ispod piše što aplikacija izvozi i što treba dodati iz drugih izvora.</li>
+<li>Odaberite pijezometre: <strong>Svi pijezometri</strong>, <strong>Odaberi pojedinačno</strong> ili <strong>Odabrani u Izvozu mjerenja</strong>. Kod pojedinačnog odabira pojavljuje se popis s pretragom i kvačicama (Odaberi prikazane, Poništi odabir), a dok je taj način uključen, klik na točku na karti dodaje ili uklanja pijezometar; odabrani su narančasti. Zatim odaberite <strong>način izračuna razine</strong>: prosjek ili medijan razdoblja, stanje na datum, sušno i vlažno stanje (P10/P90), minimum ili maksimum.</li>
+<li>Po želji ostavite uključeno <strong>Dodaj vodostaje rijeke Save (DHMZ)</strong> i odaberite postaje (vidi Vodostaji rijeke Save). Zatim kliknite <strong>Izračunaj razine</strong> i pregledajte tablicu (razina, broj mjerenja, σ po pijezometru).</li>
+<li><strong>Preuzmi paket</strong> preuzima ZIP s opažanjima (CSV i Shapefile u HTRS96/TM), tablicom za PEST, po želji vremenskim nizovima, vodostajima Save za isto razdoblje i istim izračunom (vodostaji_rijeka.csv i vodostaji_sava.shp, u HTRS96/TM), predlošcima za bunare i parametre vodonosnika te uputama za odabranu analizu. Ako su vodostaji Save isključeni ili ih DHMZ ne vrati, umjesto njih je predložak za vodostaje rijeka.</li>
+</ol>
+<figure class=""><a href="upute/slika20.jpg" target="_blank"><img src="upute/slika20.jpg" alt="GFlow: odabir cilja analize" width="800" height="665" loading="lazy"></a><figcaption>Slika 20. GFlow panel: odabir cilja analize (ovdje Kalibracija modela). Ispod cilja piše što paket sadrži i što treba dodati iz drugih izvora.</figcaption></figure>
+<figure class=""><a href="upute/slika21.jpg" target="_blank"><img src="upute/slika21.jpg" alt="GFlow: pojedinačni odabir pijezometara" width="800" height="665" loading="lazy"></a><figcaption>Slika 21. Pojedinačni odabir pijezometara: popis s pretragom i kvačicama, odabrani su na karti narančasti. Klik na točku na karti dodaje ili uklanja pijezometar.</figcaption></figure>
+<figure class=""><a href="upute/slika22.jpg" target="_blank"><img src="upute/slika22.jpg" alt="GFlow: pregled izračunatih razina" width="800" height="665" loading="lazy"></a><figcaption>Slika 22. Pregled nakon Izračunaj razine: broj točaka za model, najniža i najviša razina te tablica s razinom (head), brojem mjerenja i σ po pijezometru. Preuzmi paket preuzima ZIP.</figcaption></figure>
+<p>Aplikacija i GFlow nisu izravno povezani; paket se uvozi u GFlow. Koje analize postoje, koje podatke koja traži i koraci u GFlow-u opisani su u zasebnom priručniku <em>ViO → GFlow: priručnik za analize podzemnog toka</em>.</p>
+<h2 id="vodostaji-rijeke-save">Vodostaji rijeke Save</h2>
+<p>Tirkizni gumb <strong>Sava · vodostaji</strong> u gornjem lijevom kutu karte otvara vodostaje Save na mjernim postajama Državnog hidrometeorološkog zavoda (DHMZ), uzvodno i nizvodno od Zagreba: Drenje Brdovečko, Medsave, Podsused žičara, Zagreb, Rugvica i Crnac. Postaje su na karti označene tirkiznim kvadratima s natpisom „Sava · …”; klik na postaju otvara njezin graf. Crnac je izvan prikazanog područja karte, pa je dostupan samo u panelu.</p>
+<ol>
+<li><strong>Postaje:</strong> dodirom uključite ili isključite postaju; svaka ima svoju boju na grafu.</li>
+<li><strong>Razdoblje:</strong> Zadnjih 15 dana (satni podaci), Prošla godina, 5, 10 ili 30 godina, ili upišite godine Od i Do i dodirnite <strong>Prikaži</strong>. Odjednom se prikazuje najviše 60 godina.</li>
+<li><strong>Prikaz:</strong> <strong>Razina, m n.m.</strong> (usporediva s razinama u pijezometrima) ili <strong>Vodostaj, cm na vodokazu</strong> (kako ga objavljuje DHMZ).</li>
+<li>Ispod grafa je tablica s kotom nule vodokaza, zadnjom vrijednosti, minimumom, maksimumom i prosjekom za prikazano razdoblje.</li>
+<li>Gumb za preuzimanje (gore desno) preuzima prikazane podatke kao CSV za Excel ili standardni CSV: redak po vremenu, stupac po postaji.</li>
+</ol>
+<p>Razina u m n.m. računa se kao kota nule vodokaza + vodostaj. Dnevni podaci (srednji dnevni vodostaj) postoje od 1900. do prošle godine; za tekuću godinu DHMZ objavljuje samo satne podatke zadnjih 15-ak dana, a dnevne nakon završetka godine.</p>
+<h3 id="sava-na-grafu-pijezometra">Sava na grafu pijezometra</h3>
+<p>Iznad grafa pijezometra je izbornik <strong>Sava na grafu</strong>: najbliža postaja ili bilo koja od šest postaja, s udaljenošću od pijezometra. Odabrana postaja crta se tirkiznom linijom na istoj osi (m n.m.) za razdoblje mjerenja pijezometra, a prijelaz mišem pokazuje i razliku pijezometar − Sava. Izbor se pamti i za ostale pijezometre; „ne prikazuj” ga isključuje.</p>
+<p>Dok je Sava na grafu, izbornik izvoza grafa ima i <strong>CSV – pijezometar i Sava</strong>: mjerenja pijezometra uz razinu Save istog dana i njihovu razliku.</p>
+<p><strong>Odakle su podaci.</strong> Aplikacija ih pri svakom prikazu dohvaća s DHMZ-a (hidro.dhz.hr) preko svog servera i ne sprema ih u bazu. Server ih kratko pamti (arhivu tjedan dana, zadnje podatke pola sata), pa se isti prikaz drugi put učita brže. Ako DHMZ ne odgovara, panel to javlja.</p>
+<h2 id="kemijska-analiza">Kemijska analiza</h2>
+<p>Panel <strong>Kemijska analiza</strong> prikazuje mjerenja po stanicama (npr. <code>7119</code>, <code>7130</code>) i omogućuje unos novih.</p>
+<figure class=""><a href="upute/slika23.jpg" target="_blank"><img src="upute/slika23.jpg" alt="Graf kemijske analize" width="800" height="772" loading="lazy"></a><figcaption>Slika 23. Kemijska analiza za stanicu NOS-44: level, temperatura i vodljivost sa zajedničkom vremenskom osi.</figcaption></figure>
+<ol>
+<li>Otvorite izbornik i odaberite <strong>Kemijska analiza</strong>.</li>
+<li>U polju <strong>Stanica</strong> izaberite stanicu. Učitavaju se svi zapisi stanice; za stanice s mjerenjem svake minute (npr. <code>7153-b8-strmec</code>, oko 170.000 zapisa) to traje desetak sekundi, a napredak se vidi ispod naslova.</li>
+<li><strong>Graf</strong> prikazuje svaki parametar koji za stanicu ima podatke (Level, Temperatura, Vodljivost, Tlak) u zasebnom retku sa zajedničkom vremenskom osi. Uz naziv parametra su zadnja vrijednost i raspon u prikazanom razdoblju.</li>
+<li>Razdoblje se bira gumbima 1 dan, 7 dana, 1 mj., 3 mj. i Sve (računaju se od zadnjeg zapisa), kotačićem ili prstima na grafu te klizačem ispod grafa. Prijelaz mišem ili dodir pokazuje sve vrijednosti u tom trenutku.</li>
+<li>Vrijednosti ±100 i veće su greška uređaja i po zadanom se ne prikazuju; žuta traka iznad grafa pokazuje koliko ih je i ima prekidač za prikaz.</li>
+<li>Ispod grafa su <strong>Zapisi</strong>: na računalu tablica (klik na naslov stupca sortira), na mobitelu kartice. Pretraga filtrira zapise, a strelice listaju po 20. Gumb Preuzmi CSV preuzima zapise koji odgovaraju pretrazi (CSV za Excel ili standardni CSV).</li>
+<li>Za novi zapis dodirnite <strong>Novi unos</strong>, provjerite datum i vrijeme, upišite poznate vrijednosti i dodirnite <strong>Spremi podatak</strong>. Potrebna je barem jedna vrijednost; graf i tablica se odmah osvježavaju.</li>
+</ol>
+<figure class=""><a href="upute/slika24.jpg" target="_blank"><img src="upute/slika24.jpg" alt="Tablica zapisa kemijske analize" width="800" height="772" loading="lazy"></a><figcaption>Slika 24. Tablica zapisa ispod grafa; klik na naslov stupca sortira.</figcaption></figure>
+<h2 id="napomene-o-podacima">Napomene o podacima</h2>
+<p>Nekoliko osobina podataka u bazi utječe na prikaz i izvoz.</p>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>Pojava</th>
+<th>Kako je aplikacija obrađuje</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Dva zapisa za isto vrijeme (često od 2016.)</td>
+<td>Graf prikazuje noviji zapis. U izvozu ih opcija „Ukloni dvostruke zapise” svodi na jedan; bez nje dugi oblik sadrži sve zapise.</td>
+</tr>
+<tr>
+<td>Oznake nedostajuće vrijednosti (−8888, −9999, 0)</td>
+<td>Ne prikazuju se na grafu i ne ulaze u statistiku. U izvozu ih izostavlja opcija „Izostavi oznake nedostajućih vrijednosti”.</td>
+</tr>
+<tr>
+<td>Isti naziv na dva pijezometra (b-1, b-2, b-9, cdp18-3, cp-5)</td>
+<td>Mjerenja su u bazi vezana uz naziv, pa oba pijezometra prikazuju i izvoze ista mjerenja. Označeni su s ⚠.</td>
+</tr>
+<tr>
+<td>Pijezometri bez koordinata (mm-301, p-4, sava, z-5)</td>
+<td>Nisu na karti; oznaka na karti i filtar Bez koordinata u popisu vode do njih, a položaj se dodaje gumbom Dodaj položaj.</td>
+</tr>
+<tr>
+<td>Najnovija mjerenja razine u bazi su s kraja 2024.</td>
+<td>Brzi odabir na grafu računa razdoblje od zadnjeg mjerenja, pa uvijek prikazuje podatke.</td>
+</tr>
+<tr>
+<td>Kemijska analiza: vrijednosti ±100 i veće (npr. stanica 7153-b8-strm 23 4 25)</td>
+<td>Greška uređaja; po zadanom se ne crtaju, a mogu se uključiti prekidačem iznad grafa. Tablica ih i dalje prikazuje.</td>
+</tr>
+<tr>
+<td>Vodljivost u kemijskoj analizi</td>
+<td>Vrijednosti (oko 0,3–1,1) odgovaraju jedinici mS/cm, pa je tako i označena.</td>
+</tr>
+</tbody>
+</table></div>
+  </main>
+</div>
+<button class="totop" id="totop" aria-label="Na vrh"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 15l6-6 6 6"/></svg></button>
+<script>
+(function () {
+  const toc = document.getElementById('toc'), btn = document.getElementById('tocBtn');
+  btn.onclick = () => { const o = toc.classList.toggle('open'); btn.setAttribute('aria-expanded', o); };
+  toc.addEventListener('click', e => { if (e.target.closest('a') && innerWidth <= 900) { toc.classList.remove('open'); btn.setAttribute('aria-expanded', false); } });
+  // isticanje trenutnog poglavlja
+  const links = [...toc.querySelectorAll('a')], map = new Map(links.map(a => [decodeURIComponent(a.hash.slice(1)), a]));
+  const heads = [...document.querySelectorAll('main h2[id], main h3[id]')];
+  const spy = () => {
+    let cur = heads[0];
+    for (const h of heads) { if (h.getBoundingClientRect().top < 120) cur = h; else break; }
+    links.forEach(a => a.classList.remove('on'));
+    const a = cur && map.get(cur.id); if (a) a.classList.add('on');
+    document.getElementById('totop').classList.toggle('show', scrollY > 800);
+  };
+  addEventListener('scroll', spy, { passive: true }); spy();
+  document.getElementById('totop').onclick = () => scrollTo({ top: 0 });
+  // pretraga: prikazuje poglavlja koja sadrže traženi tekst
+  const sections = heads.filter(h => h.tagName === 'H2').map((h, i, all) => {
+    const els = []; let n = h.nextElementSibling;
+    while (n && n.tagName !== 'H2') { els.push(n); n = n.nextElementSibling; }
+    return { h, text: (h.textContent + ' ' + els.map(e => e.textContent).join(' ')).toLowerCase(), a: map.get(h.id) };
+  });
+  document.getElementById('q').addEventListener('input', e => {
+    const q = e.target.value.trim().toLowerCase();
+    let shown = 0;
+    sections.forEach(s => {
+      const li = s.a && s.a.closest('li'); if (!li) return;
+      const hit = !q || s.text.includes(q);
+      li.hidden = !hit; if (hit) shown++;
+    });
+    let em = document.getElementById('tocEmpty');
+    if (!shown) { if (!em) { em = document.createElement('div'); em.id = 'tocEmpty'; em.className = 'empty'; em.textContent = 'Nema poglavlja s tim pojmom.'; document.getElementById('tocList').append(em); } }
+    else if (em) em.remove();
+  });
+})();
+</script>
+</body>
+</html>
