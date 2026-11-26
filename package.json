@@ -1,6 +1,6 @@
 {
   "name": "zagreb-piezo-app",
-  "version": "1.1.0",
+  "version": "1.2.0",
   "description": "ViO Sustav pijezometara - karta pijezometara Zagreba, povijest razine vode i kemijske analize",
   "main": "server.js",
   "scripts": {
