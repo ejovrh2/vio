@@ -1,0 +1,9 @@
+# Build context for the Containerfile (read by podman and by Docker in release.yml).
+# Allowlist: everything is excluded except what the Containerfile copies, so node_modules,
+# .git and the local .env (tokens) never reach the builder. Add a path here when the
+# Containerfile starts copying it.
+*
+!package.json
+!package-lock.json
+!server.js
+!public/

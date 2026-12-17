@@ -1,0 +1,35 @@
+# /etc/containers/systemd/vio.container: ViO (vio.imagis.io) on atlas.
+# atlas's nginx passes https://vio.imagis.io to 127.0.0.1:8084 (deploy/vio.imagis.io.nginx.conf).
+# Settings as Environment= below (the same keys as a local .env); the one secret, the Cesium Ion token,
+# is a podman secret, like imagis-server's and keycloak's:
+#   sudo podman secret create vio-cesium-token -
+# New version: automatic. podman-auto-update.timer (already on for imagis2) pulls a new :latest
+# (pushed by a v* tag) and restarts vio, rolling back if it fails to start.
+# Running version: podman inspect vio --format '{{index .Config.Labels "org.opencontainers.image.version"}}'
+# Rollback: pin Image=...:X.Y.Z, then systemctl daemon-reload && systemctl restart vio
+[Unit]
+Description=ViO piezometers
+After=network-online.target
+Wants=network-online.target
+
+[Container]
+Image=ghcr.io/edc-dev/vio:latest
+AutoUpdate=registry
+Pull=missing
+ContainerName=vio
+Environment=AUTH_URL=https://keycloak.imagis.io/realms/piezo/protocol/openid-connect/token
+Environment=AUTH_CLIENT_ID=piezo-client
+Environment=DATA_URL=https://gis.edc.hr/postgrest
+Secret=vio-cesium-token,type=env,target=CESIUM_TOKEN
+# node as PID 1 ignores SIGTERM; an init process forwards it, so stop and restart don't wait 10 s
+RunInit=true
+# 8084: next to imagis-server (8081), imagis (8082), imagis2 (8083) and the gateway's Hawk endpoint (8090)
+PublishPort=127.0.0.1:8084:8080
+Memory=256m
+
+[Service]
+Environment=REGISTRY_AUTH_FILE=/root/.config/containers/auth.json
+Restart=always
+
+[Install]
+WantedBy=multi-user.target
